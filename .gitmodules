@@ -4,3 +4,6 @@
 [submodule "plangs/assignment-2-dictionary"]
 	path = plangs/assignment-2-dictionary
 	url = ssh://git@gitlab.se.ifmo.ru:4815/GorelovIlya/assignment-2-dictionary.git
+[submodule "ca/meow"]
+	path = ca/meow
+	url = git@github.com:IlyaGorelov/meow.git
