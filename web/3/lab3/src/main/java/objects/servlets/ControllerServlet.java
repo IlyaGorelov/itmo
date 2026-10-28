@@ -5,37 +5,29 @@ import java.io.IOException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
-import objects.ResultsBean;
+import objects.models.ResultsBean;
 
 @WebServlet("/controller")
 public class ControllerServlet extends HttpServlet {
+
     @Override
     protected void doPost(
             HttpServletRequest request,
             HttpServletResponse response) throws ServletException, IOException {
 
         HttpSession session = request.getSession();
-        session.setAttribute("startExecutionTime", System.nanoTime());
 
-        String x = request.getParameter("x");
-        String y = request.getParameter("y");
-        String r = request.getParameter("r");
+        saveExecutionStartTime(session);
+        saveFormData(session, request);
 
-        setFormAttributes(session, x, y, r);
-
-        ResultsBean results = getResultsBean(request);
-
-        if ("clear".equals(request.getParameter("action"))) {
-            results.clear();
-            response.sendRedirect(request.getContextPath() + "");
+        if (isClearRequest(request)) {
+            clearResults(request, response);
             return;
         }
 
-        boolean hasPoint = request.getParameter("x") != null
-                && request.getParameter("y") != null
-                && request.getParameter("r") != null;
+        getResultsBean(request);
 
-        if (hasPoint) {
+        if (hasPoint(request)) {
             request.getRequestDispatcher("/area-check")
                     .forward(request, response);
         } else {
@@ -44,20 +36,48 @@ public class ControllerServlet extends HttpServlet {
         }
     }
 
-    private void setFormAttributes(
+    private void saveExecutionStartTime(HttpSession session) {
+        session.setAttribute("startExecutionTime", System.nanoTime());
+    }
+
+    private void saveFormData(
             HttpSession session,
-            String x,
-            String y,
-            String r) {
+            HttpServletRequest request) {
+
+        String x = request.getParameter("x");
+        String y = request.getParameter("y");
+        String r = request.getParameter("r");
+
         if (x != null) {
             session.setAttribute("formX", x);
         }
+
         if (y != null) {
             session.setAttribute("formY", y);
         }
+
         if (r != null && !r.isBlank()) {
             session.setAttribute("formR", r);
         }
+    }
+
+    private boolean isClearRequest(HttpServletRequest request) {
+        return "clear".equals(request.getParameter("action"));
+    }
+
+    private void clearResults(
+            HttpServletRequest request,
+            HttpServletResponse response) throws IOException {
+
+        getResultsBean(request).clear();
+
+        response.sendRedirect(request.getContextPath());
+    }
+
+    private boolean hasPoint(HttpServletRequest request) {
+        return request.getParameter("x") != null
+                && request.getParameter("y") != null
+                && request.getParameter("r") != null;
     }
 
     private ResultsBean getResultsBean(HttpServletRequest request) {

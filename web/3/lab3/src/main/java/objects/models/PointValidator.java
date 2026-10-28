@@ -1,4 +1,4 @@
-package objects;
+package objects.models;
 
 public class PointValidator {
     public static boolean isValid(Point point) {

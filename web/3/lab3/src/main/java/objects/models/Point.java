@@ -1,4 +1,4 @@
-package objects;
+package objects.models;
 
 import jakarta.servlet.http.HttpServletRequest;
 

@@ -1,4 +1,4 @@
-package objects;
+package objects.models;
 
 public class PointChecker {
     public static boolean checkPoint(Point point) {

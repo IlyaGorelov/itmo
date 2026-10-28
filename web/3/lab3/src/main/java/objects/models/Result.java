@@ -1,4 +1,4 @@
-package objects;
+package objects.models;
 
 import java.time.Instant;
 
