@@ -37,7 +37,7 @@ public class ControllerServlet extends HttpServlet {
     }
 
     private void saveExecutionStartTime(HttpSession session) {
-        session.setAttribute("startExecutionTime", System.nanoTime());
+        session.setAttribute("executionStartTime", System.nanoTime());
     }
 
     private void saveFormData(

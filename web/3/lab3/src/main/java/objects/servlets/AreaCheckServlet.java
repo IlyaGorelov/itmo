@@ -18,8 +18,7 @@ public class AreaCheckServlet extends HttpServlet {
         @Override
         protected void doPost(
                         HttpServletRequest request,
-                        HttpServletResponse response)
-                        throws ServletException, IOException {
+                        HttpServletResponse response) throws ServletException, IOException {
 
                 Point point;
 
@@ -44,7 +43,7 @@ public class AreaCheckServlet extends HttpServlet {
                 boolean checkingResult = PointChecker.checkPoint(point);
 
                 long startTime = (long) request.getSession()
-                                .getAttribute("startExecutionTime");
+                                .getAttribute("executionStartTime");
 
                 long executionTimeMs = (System.nanoTime() - startTime) / 1_000_000;
 

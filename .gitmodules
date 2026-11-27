@@ -7,3 +7,6 @@
 [submodule "ca/meow"]
 	path = ca/meow
 	url = git@github.com:IlyaGorelov/meow.git
+[submodule "plangs/assignment-3-image-transform"]
+	path = plangs/assignment-3-image-transform
+	url = ssh://git@gitlab.se.ifmo.ru:4815/programming-languages/cse-programming-languages-fall-2026/assignment-3-image-transform.git
