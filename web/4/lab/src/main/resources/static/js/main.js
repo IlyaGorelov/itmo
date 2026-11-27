@@ -13,7 +13,10 @@ initResultsTable();
 
 initForm(form);
 
-rInput.addEventListener("change", redrawGraphWithResults);
+document.getElementById("nextR").addEventListener(
+    "click",
+    redrawGraphWithResults
+);
 
 document.querySelectorAll('input[name="x"]').forEach((input) => {
     input.addEventListener("change", redrawGraphWithResults);

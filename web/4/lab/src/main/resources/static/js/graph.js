@@ -29,7 +29,7 @@ export function initCanvas(canvasProp, rInputProp, yInputProp, formProp) {
 
     const x = Math.round(rawX);
 
-    if (x < -4 || x > 4 || y < -5 || y > 5) {
+    if (x < -5 || x > 3 || y < -3 || y > 5) {
       alert("Точка находится за пределами допустимых координат.");
       return;
     }
@@ -41,7 +41,10 @@ export function initCanvas(canvasProp, rInputProp, yInputProp, formProp) {
       return;
     }
 
-    xRadio.checked = true;
+    form.querySelectorAll('input[name="x"]').forEach((input) => {
+      input.checked = input === xRadio;
+    });
+
     yInput.value = String(Math.round(y * 100) / 100);
 
     form.requestSubmit();
@@ -74,22 +77,23 @@ function drawAreas(ctx, width, basePixels) {
   ctx.fillStyle = "#a1bc98";
 
   //upper-left corner
-  ctx.beginPath();
-  ctx.moveTo(width * 0.5 - basePixels / 2, width * 0.5);
-  ctx.lineTo(width * 0.5, width * 0.5 - basePixels / 2);
-  ctx.lineTo(width * 0.5, width * 0.5);
+  ctx.fillRect(width * 0.5, width * 0.5, -basePixels, -basePixels);
+
+  //upper-right corner
+  ctx.beginPath()
+  ctx.moveTo(width / 2, width / 2)
+  ctx.lineTo(width / 2, width / 2 - basePixels)
+  ctx.lineTo(width / 2 + basePixels, width / 2)
   ctx.closePath();
   ctx.fill();
 
-  //bottom-left corner
+  //bottom-right corner
   ctx.beginPath();
   ctx.moveTo(width / 2, width / 2);
-  ctx.arc(width / 2, width / 2, basePixels / 2, Math.PI * 0.5, Math.PI * 1);
+  ctx.arc(width / 2, width / 2, basePixels, Math.PI * 0, Math.PI * 0.5);
   ctx.closePath();
   ctx.fill();
 
-  //upper-right cornet
-  ctx.fillRect(width * 0.5, width * 0.5, basePixels, -basePixels / 2);
 }
 
 function drawArrows(ctx, width) {

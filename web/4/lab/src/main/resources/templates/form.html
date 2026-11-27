@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 4</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+
+  <body>
+    <div class="layout">
+      <header class="page-header">
+        <span>Горелов Илья Александрович, P3231, Вариант: 55686</span>
+        <a th:href="@{/statistics}" class="statistics-button">Статистика</a>
+      </header>
+
+      <div class="top-row">
+        <div class="canvas-wrapper">
+          <canvas id="myCanvas" width="500" height="500"></canvas>
+        </div>
+
+        <div class="form-panel">
+          <h2>Параметры</h2>
+
+          <form id="myForm" th:action="@{/controller}" method="post">
+            <table class="form-grid">
+              <tr>
+                <td>
+                  <div class="input-group">
+                    <label>Изменение X:</label>
+
+                    <label
+                      class="radio-item"
+                      th:each="i : ${#numbers.sequence(-5, 3)}"
+                    >
+                      <input
+                        type="checkbox"
+                        name="x"
+                        th:value="${i}"
+                        th:checked="${formX != null and formX.toString() == i.toString()}"
+                      />
+                      <span th:text="${i}"></span>
+                    </label>
+                  </div>
+
+                  <div class="error" id="errorX"></div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="input-group">
+                    <label for="y">Изменение Y:</label>
+                    <input id="y" name="y" maxlength="10" th:value="${formY}" />
+                    <span class="hint" id="yHint">(-3,…,5)</span>
+                  </div>
+
+                  <div class="error" id="errorY"></div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="input-group">
+                    <label for="r">Изменение R:</label>
+                    <input
+                      type="hidden"
+                      id="r"
+                      name="r"
+                      th:value="${formR != null ? formR : '1'}"
+                    />
+
+                    <div class="r-selector" id="rSelector">
+                      <div class="r-drum">
+                        <span class="r-neighbor" id="rPrevious"></span>
+                        <span class="r-current" id="rCurrent"></span>
+                        <span class="r-neighbor" id="rNext"></span>
+                      </div>
+
+                      <button type="button" id="nextR" class="r-button">
+                        ->
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="actions">
+                    <input type="submit" value="Отправить" />
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </form>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="bottom-header">
+          <div class="section-title">Результаты</div>
+        </div>
+
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>X</th>
+              <th>Y</th>
+              <th>R</th>
+              <th>Попали?</th>
+              <th>Дата и время</th>
+              <th>Время выполнения, мс</th>
+            </tr>
+          </thead>
+
+          <tbody id="resultBody">
+            <tr
+              th:each="result, status : ${results}"
+              th:data-x="${result.x}"
+              th:data-y="${result.y}"
+              th:data-r="${result.r}"
+              th:data-hit="${result.checkingResult}"
+            >
+              <td th:text="${status.count}"></td>
+              <td th:text="${result.x}"></td>
+              <td th:text="${result.y}"></td>
+              <td th:text="${result.r}"></td>
+              <td th:text="${result.checkingResult ? 'Да' : 'Нет'}"></td>
+
+              <td>
+                <time
+                  class="resultTime"
+                  th:datetime="${result.currentTime}"
+                  th:text="${result.currentTime}"
+                >
+                </time>
+              </td>
+
+              <td th:text="${result.executionTimeMs}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script th:src="@{/js/main.js}" type="module"></script>
+  </body>
+</html>

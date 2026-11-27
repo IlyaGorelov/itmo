@@ -59,14 +59,27 @@
                 <version>6.0.0.Final</version>
 
                 <configuration>
-                    <version>41.0.0.Final</version>
-                    <bootable-jar>false</bootable-jar>
+                    <feature-packs>
+                        <feature-pack>
+                            <location>
+                                wildfly@maven(org.jboss.universe:community-universe)#41.0.0.Final</location>
+                        </feature-pack>
+                    </feature-packs>
 
-                    <server-args>
-                        <server-arg>-b</server-arg>
-                        <server-arg>0.0.0.0</server-arg>
-                    </server-args>
+                    <layers>
+                        <layer>web-server</layer>
+                    </layers>
+
+                    <bootable-jar>true</bootable-jar>
                 </configuration>
+
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>package</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
 

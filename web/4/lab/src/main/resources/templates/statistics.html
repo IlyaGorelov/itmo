@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 4. Статистика</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <link rel="stylesheet" th:href="@{/css/statistics.css}" />
+  </head>
+
+  <body>
+    <div class="layout">
+      <header class="page-header">
+        <span>Статистика</span>
+        <a th:href="@{/}" class="statistics-button">Вернуться к форме</a>
+      </header>
+
+      <main class="statistics-page">
+        <section class="statistics-grid">
+          <article class="stat-card">
+            <div class="stat-label">Всего точек</div>
+            <div class="stat-value" th:text="${statistics.totalPoints}">0</div>
+          </article>
+
+          <article class="stat-card stat-card-success">
+            <div class="stat-label">Попадания</div>
+            <div class="stat-value" th:text="${statistics.hits}">0</div>
+          </article>
+
+          <article class="stat-card stat-card-failure">
+            <div class="stat-label">Промахи</div>
+            <div class="stat-value" th:text="${statistics.misses}">0</div>
+          </article>
+        </section>
+
+        <section class="last-clear">
+          <span class="last-clear-label">Последняя очистка</span>
+          <time
+            class="last-clear-value"
+            th:text="${statistics.lastClearTime != null
+              ? #temporals.format(statistics.lastClearTime, 'dd.MM.yyyy HH:mm:ss')
+              : 'Очистка ещё не выполнялась'}"
+          >
+            Очистка ещё не выполнялась
+          </time>
+        </section>
+
+        <section class="statistics-actions">
+          <button class="clear-button" id="openClearModal" type="button">
+            Очистить состояние
+          </button>
+        </section>
+
+        <div class="modal-overlay" id="clearModal" aria-hidden="true">
+          <div
+            class="modal-window"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+            aria-describedby="modalDescription"
+          >
+            <h2 id="modalTitle">Очистить состояние?</h2>
+
+            <p id="modalDescription">
+              Все загруженные точки будут удалены. Это действие нельзя отменить.
+            </p>
+
+            <div class="modal-actions">
+              <button class="modal-cancel" id="cancelClear" type="button">
+                Отмена
+              </button>
+
+              <form th:action="@{/clear}" method="post">
+                <button class="modal-confirm" type="submit">
+                  Да, очистить
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script th:src="@{/js/statistics.js}" defer></script>
+  </body>
+</html>

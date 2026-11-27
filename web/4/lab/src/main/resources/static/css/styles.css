@@ -41,6 +41,8 @@ body {
   box-shadow: 0 1px 2px rgba(43, 51, 40, 0.06);
 }
 
+/* ── Shared header bar (used by both pages) ── */
+
 header {
   display: block;
   font-size: 1.05rem;
@@ -52,6 +54,56 @@ header {
   border-radius: 10px;
   margin-bottom: 1.5rem;
   text-align: center;
+}
+
+/* Two-part variant: title left, link right, same bar look */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: var(--c4);
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  text-align: left; /* override the centered default */
+}
+
+.page-header > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statistics-button {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  color: var(--c4);
+  background: var(--surface);
+  border: 1px solid var(--surface);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.12s ease;
+  white-space: nowrap;
+}
+
+.statistics-button:hover {
+  background: var(--c1);
+  border-color: var(--c1);
+  color: var(--c4);
+}
+
+.statistics-button:active {
+  transform: translateY(1px);
 }
 
 .top-row {
@@ -316,4 +368,39 @@ input[type="submit"]:active {
 #currentX {
   font-weight: 600;
   color: var(--c4);
+}
+
+.r-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.r-drum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 120px;
+}
+
+.r-neighbor {
+  color: #999;
+  font-size: 14px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.r-current {
+  color: #000;
+  font-size: 20px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+.r-button {
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px 12px;
 }
