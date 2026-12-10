@@ -1,13 +1,12 @@
 package objects.models;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
 
-@Component
+@Component()
 public class ResultsBean {
 
     private final List<Result> results = new ArrayList<>();

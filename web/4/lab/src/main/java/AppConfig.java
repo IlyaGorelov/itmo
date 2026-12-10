@@ -10,6 +10,7 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 @Configuration
 @ComponentScan(basePackages = "objects")
 public class AppConfig extends DelegatingWebMvcConfiguration {
+
     @Override
     protected void configureViewResolvers(ViewResolverRegistry registry) {
         var templateResolver = new ClassLoaderTemplateResolver();
@@ -38,4 +39,5 @@ public class AppConfig extends DelegatingWebMvcConfiguration {
         registry.addResourceHandler("/js/**")
                 .addResourceLocations("classpath:/static/js/");
     }
+
 }

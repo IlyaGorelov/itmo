@@ -9,4 +9,10 @@
 	url = git@github.com:IlyaGorelov/meow.git
 [submodule "plangs/assignment-3-image-transform"]
 	path = plangs/assignment-3-image-transform
-	url = ssh://git@gitlab.se.ifmo.ru:4815/programming-languages/cse-programming-languages-fall-2026/assignment-3-image-transform.git
+	url = ssh://git@gitlab.se.ifmo.ru:4815/GorelovIlya/assignment-3-image-transform.git
+[submodule "physics/a3-physics"]
+	path = physics/a3-physics
+	url = git@github.com:m1tra/a3-physics.git
+[submodule "physics/a5-physics"]
+	path = physics/a5-physics
+	url = git@github.com:IlyaGorelov/a5-physics.git

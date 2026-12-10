@@ -1,4 +1,5 @@
 import { redrawGraphWithResults } from "./graph.js";
+import { initResultsTable } from "./results.js";
 
 export function initForm(form) {
     const xInputs = form.querySelectorAll('input[name="x"]');
@@ -146,9 +147,7 @@ function addResultRow(result) {
         result.x,
         result.y,
         result.r,
-        result.checkingResult ? "Да" : "Нет",
-        result.currentTime,
-        result.executionTimeMs
+        result.checkingResult ? "Да" : "Нет"
     ];
 
     values.forEach((value) => {
@@ -157,5 +156,26 @@ function addResultRow(result) {
         row.appendChild(cell);
     });
 
+    const timeCell = document.createElement("td");
+    const timeEl = document.createElement("time");
+    timeEl.className = "resultTime";
+    timeEl.dateTime = result.currentTime;
+    timeEl.textContent = formatTimestamp(result.currentTime);
+    timeCell.appendChild(timeEl);
+    row.appendChild(timeCell);
+
+    const execCell = document.createElement("td");
+    execCell.textContent = result.executionTimeMs;
+    row.appendChild(execCell);
+
     tbody.appendChild(row);
+}
+
+function formatTimestamp(raw) {
+    const date = new Date(raw);
+    if (isNaN(date)) return raw;
+    return new Intl.DateTimeFormat("ru-RU", {
+        dateStyle: "medium",
+        timeStyle: "short",
+    }).format(date);
 }

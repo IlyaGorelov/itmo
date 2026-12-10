@@ -71,6 +71,10 @@
                     </layers>
 
                     <bootable-jar>true</bootable-jar>
+
+                    <serverArgs>
+                        <serverArg>-b=0.0.0.0</serverArg>
+                    </serverArgs>
                 </configuration>
 
                 <executions>
